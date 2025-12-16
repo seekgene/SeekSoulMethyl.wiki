@@ -208,8 +208,10 @@ For the retained reads, we extract the bases at the corresponding positions to c
 **Forward and Reverse reads determination**
 
 From the positions corresponding to 17L and ME, there are 7 bases that can be C or converted T (highlighted below). We use the first and the last two C/T positions to determine forward vs. reverse reads: if all three positions are C, it indicates a reverse read; otherwise, it is a forward read.
-Forward: **T**gt**TT**gt**T**gttg**T**t**T**gtAGATGTGTATAAGAGA**T**
-Reverse: **C**gt**CC**gt**C**gttg**C**t**C**gtAGATGTGTATAAGAGA**C**
+
+- Forward: **T**gt**TT**gt**T**gttg**T**t**T**gtAGATGTGTATAAGAGA**T**
+- Reverse: **C**gt**CC**gt**C**gttg**C**t**C**gtAGATGTGTATAAGAGA**C**
+
 Reverse reads correspond to CTOT/CTOB (reverse complement of the original strand) in methylation terminology; forward reads correspond to OT/OB (original strand).
 The "forward" or "reverse" determination is annotated in the read name.
 
@@ -285,10 +287,7 @@ nextflow run SeekSoulMethyl/nf/main.nf \
   --filter_ch 2 \
   --chemistry DD-MET3 > methy.log
 ```
-<figure style="text-align: center;">
-<img src="./docs/nf_SeekSoulMethyl_workflow.png" alt="SeekSoulMethyl Pipeline" width="600" style="max-width: 100%; height: auto;" />
-<figcaption style="font-size: 0.95em; color: #666; margin-top: 4px;">Figure 6. SeekSoulMethyl nextflow pipeline workflow</figcaption>
-</figure>
+![SeekSoulMethyl Pipeline](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/nf_SeekSoulMethyl_workflow.png)
 
 ## Running with Nextflow
 
