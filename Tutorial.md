@@ -1,14 +1,11 @@
-``# SeekSoulMethyl
+# SeekSoulMethyl
 SeekSoulMethyl is a single-cell transcriptome + methylation dual-omics analysis pipeline designed to analyze data generated using the Beijing SeekGene Biotechnology Co., Ltd. single-cell transcriptome + methylation dual-omics kit.
 
 ## Data Structure
 RNA–MET data comes in two chemistries. DD-MET3 (dual-label) means the RNA and DNA methylation data barcodes are different for the same cell, and the RNA library is a 3′-end transcriptome library. DD-MET5 (single-label) means the RNA and DNA methylation data barcodes are the same for the same cell, and the RNA library is a 5′-end transcriptome library. Below we describe the DNA methylation library structures for both chemistries.
 
 **DD-MET3 Methylation Library Structure**
-<figure style="text-align: center;">
-<img src="./docs/DD-MET3_library_structure.png" alt="DD-MET3 Methylation Library" width="600" style="max-width: 100%; height: auto;" />
-<figcaption style="font-size: 0.95em; color: #666; margin-top: 4px;">Figure 1. DD-MET3 methylation library structure</figcaption>
-</figure>
+![DD-MET3_library_structure.png](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/DD-MET3_library_structure.png)
 
 Structure notes:
 - SP1/SP2: Adapter sequences
