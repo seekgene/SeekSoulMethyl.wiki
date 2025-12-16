@@ -5,7 +5,7 @@ SeekSoulMethyl is a single-cell transcriptome + methylation dual-omics analysis 
 RNA–MET data comes in two chemistries. DD-MET3 (dual-label) means the RNA and DNA methylation data barcodes are different for the same cell, and the RNA library is a 3′-end transcriptome library. DD-MET5 (single-label) means the RNA and DNA methylation data barcodes are the same for the same cell, and the RNA library is a 5′-end transcriptome library. Below we describe the DNA methylation library structures for both chemistries.
 
 **DD-MET3 Methylation Library Structure**
-![DD-MET3_library_structure.png](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/DD-MET3_library_structure.png)
+![DD-MET3 Methylation Library](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/DD-MET3_library_structure.png)
 
 Structure notes:
 - SP1/SP2: Adapter sequences
@@ -16,7 +16,7 @@ Structure notes:
 - 9 bp: extension sequence from the Tn5 insertion fragment
 
 **DD-MET5 Methylation Library Structure**
-![alt]("./docs/DD-MET3_library_structure.png")
+![DD-MET5 Methylation Library](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/DD-MET5_library_structure.png)
 
 Structure notes:
 - SP1/SP2: Adapter sequences
@@ -203,23 +203,17 @@ We calculate the C-to-T conversion rate using the original C positions within th
 
 For the retained reads, we extract the bases at the corresponding positions to calculate the C-to-T conversion rate:
 
-<figure style="text-align: center;">
-<img src="./docs/CT_conversion.png" alt="CT conversion rate" width="600" style="max-width: 100%; height: auto;" />
-<figcaption style="font-size: 0.95em; color: #666; margin-top: 4px;">Figure 3. CT conversion rate</figcaption>
-</figure>
+![C-T conversion](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/CT_conversion.png)
 
 **Forward and Reverse reads determination**
 
 From the positions corresponding to 17L and ME, there are 7 bases that can be C or converted T (highlighted below). We use the first and the last two C/T positions to determine forward vs. reverse reads: if all three positions are C, it indicates a reverse read; otherwise, it is a forward read.
-Forward: <span style="color:#43a047;">T</span>gt<span style="color:#43a047;">TT</span>gt<span style="color:#43a047;">T</span>gttg<span style="color:#43a047;">T</span>t<span style="color:#43a047;">T</span>gtAGATGTGTATAAGAGA<span style="color:#43a047;">T</span>
-Reverse: <span style="color:#43a047;">C</span>gt<span style="color:#43a047;">CC</span>gt<span style="color:#43a047;">C</span>gttg<span style="color:#43a047;">C</span>t<span style="color:#43a047;">C</span>gtAGATGTGTATAAGAGA<span style="color:#43a047;">C</span>
+Forward: **T**gt**TT**gt**T**gttg**T**t**T**gtAGATGTGTATAAGAGA**T**
+Reverse: **C**gt**CC**gt**C**gttg**C**t**C**gtAGATGTGTATAAGAGA**C**
 Reverse reads correspond to CTOT/CTOB (reverse complement of the original strand) in methylation terminology; forward reads correspond to OT/OB (original strand).
 The "forward" or "reverse" determination is annotated in the read name.
 
-<figure style="text-align: center;">
-<img src="./docs/fr_determinate.png" alt="Forward and reverse reads determination" width="600" style="max-width: 100%; height: auto;" />
-<figcaption style="font-size: 0.95em; color: #666; margin-top: 4px;">Figure 4. Forward and reverse reads determination</figcaption>
-</figure>
+![Forward and reverse reads determination](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/fr_determinate.png)
 
 **Artifact removal**
 
@@ -253,10 +247,7 @@ Split name-sorted BAMs by RNA-derived cell barcodes into per-cell BAM files, eac
 
 Sort each per-cell BAM by position and convert to ALLC using ALLCools `bam-to-allc`. Our modified ALLCools performs UR-tag-based UMI correction and deduplication per C site.
 
-<figure style="text-align: center;">
-<img src="./docs/umi_correction_detailed_diagram_en.png" alt="UMI correction detailed diagram" width="600" style="max-width: 100%; height: auto;" />
-<figcaption style="font-size: 0.95em; color: #666; margin-top: 4px;">Figure 5. UMI correction detailed diagram</figcaption>
-</figure>
+![UMI correction detailed diagram](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/umi_correction_detailed_diagram_en.png)
 
 See the [SeekGene ALLCools repository](https://github.com/seekgene/ALLCools) for details.
 
