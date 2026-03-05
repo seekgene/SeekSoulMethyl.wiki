@@ -1,7 +1,7 @@
 If you want to process samples in batch and get pipeline-level reports, use Nextflow:
 
 <figure style="text-align: center;">
-<img src="[./docs/images/nf_SeekSoulMethyl_workflow.png](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/images/nf_SeekSoulMethyl_workflow.png)" alt="SeekSoulMethyl Pipeline" width="600" style="max-width: 100%; height: auto;" />
+<img src="https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/images/nf_SeekSoulMethyl_workflow.png" alt="SeekSoulMethyl Pipeline" width="600" style="max-width: 100%; height: auto;" />
 </figure>
 
 1. Install nextflow:
