@@ -7,7 +7,6 @@ SeekSoulMethyl is a single-cell transcriptome + methylation analysis pipeline de
 **DD-MET3 Methylation Library Structure**
 <figure style="text-align: center;">
 <img src="https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/images/DD-MET3_library_structure.png" alt="DD-MET3 Methylation Library" width="600" style="max-width: 100%; height: auto;" />
-<figcaption style="font-size: 0.95em; color: #666; margin-top: 4px;">Figure 1. DD-MET3 methylation library structure</figcaption>
 </figure>
 
 Structure notes:
@@ -21,7 +20,6 @@ Structure notes:
 **DD-MET5 Methylation Library Structure**
 <figure style="text-align: center;">
 <img src="https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/images/DD-MET5_library_structure.png" alt="DD-MET5 Methylation Library" width="600" style="max-width: 100%; height: auto;" />
-<figcaption style="font-size: 0.95em; color: #666; margin-top: 4px;">Figure 2. DD-MET5 methylation library structure</figcaption>
 </figure>
 
 Structure notes:
