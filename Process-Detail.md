@@ -1,4 +1,4 @@
-# Step 1: Preprocessing and Barcode Parsing
+## Step 1: Preprocessing and Barcode Parsing
 **Barcode extraction and correction**
 
 Based on the designed structure, we locate the barcode in the read and extract the corresponding sequence. If the extracted barcode is in the whitelist, it is counted as a valid barcode; otherwise, SeekSoulMethyl attempts barcode correction, if the barcode has a one-base mismatch (Hamming distance = 1) from an entry in the whitelist:
@@ -65,13 +65,13 @@ Filter based on the number of non-CpG methylated C bases in a read pair. By defa
 **Filter too short reads**
 After the preceding filtering and adapter trimming steps, if the length of R1 in a read pair is less than 20 bp or the length of R2 is less than 60 bp, the read pair is filtered out.
 
-# Step 2: Bismark alignment and sorting by name
+## Step 2: Bismark alignment and sorting by name
 **Alignment and tagging**
 
 We use Bismark for methylation alignment. Our modified [Bismark](https://github.com/seekgene/Bismark.git) adds `--add_barcode` and `--add_umi` to tag BAM files by read name with CB (error-corrected barcode) and UR (raw UMI). For forward reads, we use `-X 1000` to allow insert sizes up to 1000 bp; for reverse reads, we use `--pbat` and `-X 1000`.
 After alignment, sort BAMs by read name using `samtools sort -n`; the name-sorted BAMs serve as inputs for downstream analysis.
 
-# Step 3: ALLCools analysis
+## Step 3: ALLCools analysis
 
 **Split by cell barcode**
 
@@ -91,5 +91,5 @@ See the [SeekGene ALLCools repository](https://github.com/seekgene/ALLCools) for
 
 Run `allcools generate-dataset` to bin the genome (chrom10k/20k/50k/100k/500k/1M/geneslop2k) and compute per-cell methylation matrices. Geneslop2k bins are defined as 2k bp flanking each gene.
 
-# Step 4: Reduction and clustering
+## Step 4: Reduction and clustering
 By default, perform dimensionality reduction with LSI on chrom20k bins using ALLCools, followed by UMAP visualization.
