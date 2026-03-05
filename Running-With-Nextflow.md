@@ -55,7 +55,7 @@ nextflow run -bg SeekSoulMethyl/nf/main.nf \
 # --chemistry: methylation chemistry (DD-MET3 or DD-MET5)
 ```
 
-### Notes on nextflow.config
+## Notes on nextflow.config
 
 `nextflow.config` declares the execution environment, resource quotas, and run policies. You must customize it to your own server or cluster.
 
