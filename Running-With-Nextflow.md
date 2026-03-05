@@ -1,5 +1,9 @@
 If you want to process samples in batch and get pipeline-level reports, use Nextflow:
 
+<figure style="text-align: center;">
+<img src="[./docs/images/nf_SeekSoulMethyl_workflow.png](https://github.com/seekgene/SeekSoulMethyl/blob/nf_rna_methy/docs/images/nf_SeekSoulMethyl_workflow.png)" alt="SeekSoulMethyl Pipeline" width="600" style="max-width: 100%; height: auto;" />
+</figure>
+
 1. Install nextflow:
 ```bash
 conda install -n seeksoulmethyl -c bioconda nextflow
@@ -227,3 +231,38 @@ This section describes each Nextflow process with inputs, core logic, key parame
   - `${sample}_methy_summary.json`, `${sample}_wgs_summary.csv`
   - `${sample}_rna_methyl_report.html` (if running the main workflow)
 - Nextflow run artifacts (as configured by `-c nf/nextflow.config`): `execution_report.html`, `execution_timeline.html`, `pipeline_dag.html`, `execution_trace.txt` 
+
+## Methylation-only workflow (test version, currently not recommended for use)
+Use the simplified workflow when you only have methylation reads:
+```bash
+nextflow run SeekSoulMethyl/nf/main.nf \
+  --workflow methy_only \
+  --outdir /path/to/results \
+  --samplesheet samplelist.csv \
+  -w /path/to/work \
+  -c SeekSoulMethyl/nf/nextflow.config \
+  -profile aliyun_k8s \
+  --database_dir /path/to/reference \
+  --split_fastq 4 \
+  --filter_ch 2 \
+  --chemistry DD-MET3
+```
+
+## Key parameters and tips
+- `--database_dir`: reference directory with `fasta/genome.fa`, `genes/genes.gtf`, `star/`, `bed/chr_nochrM.bed` 
+- `--chemistry`: `DD-MET3` or `DD-MET5`; also sets transcriptome chemistry and barcode whitelist 
+- `--split_fastq`: shard by the first n barcode bases (default 4; increases parallelism but adds scheduling/merge overhead) 
+- `--filter_ch`: filter reads with > n CH methylation sites (default 2).  If you do not want to enable this filter, set `filter_ch` to 0.
+- The samplesheet header must be `sample_id`
+
+## Execution environment and resources
+- Recommended container image: `registry.cn-beijing.aliyuncs.com/seekgene/seeksoulmethyl:1.1.2` 
+- Choose `-profile aliyun_k8s` or `-profile docker`, and edit `nf/nextflow.config` for your infra
+- Heavy steps: Bismark/ALLCools need substantial CPU/RAM; defaults are set in `withName` blocks, scale up if needed 
+
+
+## FAQ
+- Samplesheet parsing error: ensure first column is `sample_id`, use absolute paths
+- Missing `${sample}.mcds`: check `ALLCOOLS_BAM_TO_ALLC` produced per-cell `*_allc.gz` and `chrom_size_path` is correct
+- Stuck at Bismark: verify reference indices and that `params.bismark_ref` is visible in the container
+- Resume runs: use `-resume` with the same `-w` work directory
